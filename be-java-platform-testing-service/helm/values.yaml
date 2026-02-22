@@ -1,0 +1,21 @@
+APP_NAME: "testing-service"
+APP_IMAGE_NAME: "harbor.itm-space.net/java/itm-platform-be-java-platform-testing-service-develop"
+APP_IMAGE_TAG: "latest"
+JAVA_OPTS: "-Xms128m -Xmx256m"
+ITM_PLATFORM_KEYCLOAK_URL: "http://keycloak.itm-space-base-infrastructure.svc.cluster.local"
+LOGGING_CONFIG_FILE: "log4j2-dev.xml"
+
+replicaCount: 1
+
+app:
+  listen:
+    port: 8080
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "200m"
+

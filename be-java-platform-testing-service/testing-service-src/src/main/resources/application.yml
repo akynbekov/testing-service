@@ -1,0 +1,92 @@
+server:
+  port: ${ITM_PLATFORM_TESTING_SERVICE_PORT:9191}
+  servlet.context-path: /${spring.application.name}
+
+logging:
+  config: classpath:${LOGGING_CONFIG_FILE:log4j2-local.xml}
+  level:
+    com.itm.space.testingservice: INFO
+
+db-schema: testing_service
+
+spring:
+  application:
+    name: testing-service
+    version: @project.version@
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:${ITM_PLATFORM_DATABASE_URL:postgresql://localhost:5432/postgres}?currentSchema=${db-schema}&ApplicationName=${spring.application.name}
+    username: ${ITM_PLATFORM_DATABASE_USERNAME:postgres}
+    password: ${ITM_PLATFORM_DATABASE_PASSWORD:postgres}
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: ${db-schema}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+    open-in-view: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${ITM_PLATFORM_KEYCLOAK_JWKS_URI:http://localhost:8080/realms/itm-platform-dev/protocol/openid-connect/certs}
+#            issuer-uri: ${ITM_PLATFORM_KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/itm-platform-dev}
+
+  kafka:
+    bootstrap-servers: ${ITM_PLATFORM_KAFKA_HOST:localhost:9092}
+    properties:
+      security.protocol: PLAINTEXT
+    consumer:
+      group-id: testing-group
+      auto-offset-reset: earliest
+      auto-commit-interval: 100ms
+      session-timeout: 15000ms
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      retries: 3
+      retry-backoff-ms: 1000
+      acks: all
+      delivery-timeout-ms: 30000
+#    topics:
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+      show-details: always
+  health:
+    readinessstate:
+      enabled: true
+    livenessstate:
+      enabled: true
+
+keycloak:
+  realm: ${ITM_PLATFORM_KEYCLOAK_REALM:itm-platform-dev}
+  serverUrl: ${ITM_PLATFORM_KEYCLOAK_URL:http://localhost:8080}
+  frontendUrl: ${KEYCLOAK_FRONTEND_URL:http://localhost:8080/realms/itm-platform-dev}
+
+
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: ${SWAGGER_UI_CLIENT_ID:frontend}
+      client-secret: ${SWAGGER_UI_CLIENT_SECRET:z0E6Cruf5PuJ98z9R9q54bTPsQoVWq8j}

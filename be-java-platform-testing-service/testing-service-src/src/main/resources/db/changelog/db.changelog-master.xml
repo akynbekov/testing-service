@@ -1,0 +1,17 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <include file="2026/01/20260114_create_tests_table.sql" author="Timkina Natalia"
+             relativeToChangelogFile="true"/>
+
+    <include file="2026/01/2026-01-28_create_questions_table.sql" author="Goltsman Gleb"
+             relativeToChangelogFile="true"/>
+
+    <include file="2026/01/2026-01-30_create_answer_options_table.sql" author="Goltsman Gleb"
+             relativeToChangelogFile="true"/>
+
+    <include file="2026/02/2026-02-11_add_order_constraints_and_add_fk_indexes_on_tables_questions_and_answer_options.sql"
+             author="Karpovich Artiom" relativeToChangelogFile="true"/>
+</databaseChangeLog>

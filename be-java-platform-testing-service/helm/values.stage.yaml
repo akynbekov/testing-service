@@ -1,0 +1,15 @@
+database:
+  username: aXRtX3BsYXRmb3JtX3N0YWdlX3VzZXI=
+  password: OG1mOTNGWWpXSzc3MkoxSXBxY2VZSGtUamZSc2xG
+
+ITM_PLATFORM_HOST: "stage.platform.it-mentor.space"
+APP_IMAGE_NAME: "harbor.itm-space.net/java/itm-platform-be-java-platform-testing-service-release"
+ITM_PLATFORM_DATABASE_URL: "postgresql://postgres-cluster.itm-platform-base-infrastructure.svc.cluster.local:5432/itm_platform_stage"
+ITM_PLATFORM_KEYCLOAK_ISSUER_URI: "keycloak:8080/realms/itm-platform-stage"
+ITM_PLATFORM_KEYCLOAK_REALM: "itm-platform-stage"
+SWAGGER_UI_CLIENT_ID: "frontend"
+SWAGGER_UI_CLIENT_SECRET: "z0E6Cruf5PuJ98z9R9q54bTPsQoVWq8j"
+KEYCLOAK_FRONTEND_URL: "http://keycloak.it-mentor.space/realms/itm-platform-stage"
+ITM_PLATFORM_KEYCLOAK_JWKS_URI: "http://keycloak.itm-space-base-infrastructure.svc.cluster.local/realms/itm-platform-stage/protocol/openid-connect/certs"
+ITM_PLATFORM_KAFKA_HOST: "kafka:9092"
+SERVICE_NODEPORT: 30306
